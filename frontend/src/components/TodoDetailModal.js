@@ -1,11 +1,6 @@
 /**
  * TodoDetailModal Component - Shows full todo details
- * Props:
- * - visible: boolean
- * - todo: object
- * - onClose: function
- * - onToggleComplete: function
- * - onEdit: function
+ * Displays: Title, Description, Checklist, Creation Date, Status
  */
 
 import React from 'react';
@@ -22,12 +17,21 @@ import { Ionicons } from '@expo/vector-icons';
 import { useApp } from '../context/AppContext';
 import { t } from '../i18n';
 
+// Color mapping
+const TODO_COLORS = {
+  gray: '#9E9E9E',
+  orange: '#FF9800',
+  red: '#F44336',
+  green: '#4CAF50',
+};
+
 const TodoDetailModal = ({
   visible,
   todo,
   onClose,
   onToggleComplete,
   onEdit,
+  onToggleChecklistItem,
 }) => {
   const { theme, isRTL } = useApp();
 
@@ -43,6 +47,8 @@ const TodoDetailModal = ({
       minute: '2-digit',
     });
   };
+
+  const todoColor = TODO_COLORS[todo.color] || TODO_COLORS.gray;
 
   return (
     <Modal
@@ -86,6 +92,14 @@ const TodoDetailModal = ({
                 <Ionicons name="close" size={24} color={theme.colors.text} />
               </TouchableOpacity>
             </View>
+
+            {/* Color indicator */}
+            <View
+              style={[
+                styles.colorBar,
+                { backgroundColor: todoColor },
+              ]}
+            />
 
             {/* Status Badge */}
             <View
@@ -174,6 +188,61 @@ const TodoDetailModal = ({
                 >
                   {todo.description}
                 </Text>
+              </View>
+            ) : null}
+
+            {/* Checklist */}
+            {todo.checklist && todo.checklist.length > 0 ? (
+              <View style={styles.section}>
+                <Text
+                  style={[
+                    styles.label,
+                    {
+                      color: theme.colors.textSecondary,
+                      textAlign: isRTL ? 'right' : 'left',
+                    },
+                  ]}
+                >
+                  {t('checklist')} ({todo.checklist.filter(i => i.completed).length}/{todo.checklist.length})
+                </Text>
+                {todo.checklist.map((item) => (
+                  <TouchableOpacity
+                    key={item.id}
+                    style={[
+                      styles.checklistItem,
+                      {
+                        backgroundColor: theme.colors.inputBackground,
+                        flexDirection: isRTL ? 'row-reverse' : 'row',
+                      },
+                    ]}
+                    onPress={() => onToggleChecklistItem && onToggleChecklistItem(item.id)}
+                  >
+                    <Ionicons
+                      name={item.completed ? 'checkbox' : 'square-outline'}
+                      size={22}
+                      color={
+                        item.completed
+                          ? theme.colors.success
+                          : theme.colors.textSecondary
+                      }
+                    />
+                    <Text
+                      style={[
+                        styles.checklistText,
+                        {
+                          color: theme.colors.text,
+                          textDecorationLine: item.completed
+                            ? 'line-through'
+                            : 'none',
+                          opacity: item.completed ? 0.6 : 1,
+                          textAlign: isRTL ? 'right' : 'left',
+                        },
+                      ]}
+                    >
+                      {item.text}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
               </View>
             ) : null}
 
@@ -269,7 +338,7 @@ const styles = StyleSheet.create({
   modalContainer: {
     width: '100%',
     maxWidth: 400,
-    maxHeight: '80%',
+    maxHeight: '85%',
     borderRadius: 12,
     padding: 20,
     elevation: 8,
@@ -281,11 +350,16 @@ const styles = StyleSheet.create({
   header: {
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 16,
+    marginBottom: 12,
   },
   modalTitle: {
     fontSize: 20,
     fontWeight: '600',
+  },
+  colorBar: {
+    height: 4,
+    borderRadius: 2,
+    marginBottom: 16,
   },
   statusBadge: {
     flexDirection: 'row',
@@ -319,6 +393,17 @@ const styles = StyleSheet.create({
   },
   date: {
     fontSize: 14,
+  },
+  checklistItem: {
+    alignItems: 'center',
+    padding: 10,
+    borderRadius: 8,
+    marginTop: 8,
+    gap: 10,
+  },
+  checklistText: {
+    fontSize: 14,
+    flex: 1,
   },
   buttonContainer: {
     marginTop: 8,
