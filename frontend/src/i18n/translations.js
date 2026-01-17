@@ -78,6 +78,18 @@ export const translations = {
     todoUpdated: 'Todo updated',
     todoDeleted: 'Todo deleted',
     allDataReset: 'All data reset',
+    
+    // Colors
+    selectColor: 'Select Color',
+    colorGray: 'Gray',
+    colorOrange: 'Orange',
+    colorRed: 'Red',
+    colorGreen: 'Green',
+    
+    // Checklist
+    addChecklistItem: 'Add checklist item',
+    checklistPlaceholder: 'Enter item...',
+    checklist: 'Checklist',
   },
   
   ar: {
