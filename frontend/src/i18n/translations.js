@@ -342,6 +342,18 @@ export const translations = {
     todoUpdated: 'Tarea actualizada',
     todoDeleted: 'Tarea eliminada',
     allDataReset: 'Todos los datos restablecidos',
+    
+    // Colors
+    selectColor: 'Seleccionar color',
+    colorGray: 'Gris',
+    colorOrange: 'Naranja',
+    colorRed: 'Rojo',
+    colorGreen: 'Verde',
+    
+    // Checklist
+    addChecklistItem: 'Agregar elemento',
+    checklistPlaceholder: 'Ingresar elemento...',
+    checklist: 'Lista de verificaci\u00f3n',
   },
   
   de: {
