@@ -147,10 +147,19 @@ export default function AllTodosScreen() {
   };
 
   // Handle toggle complete
-  const handleToggleComplete = async () => {
+  const handleToggleComplete = async (todoId) => {
+    await toggleTodoComplete(todoId || selectedTodo?.id);
+    showToast(t('todoUpdated'));
+  };
+
+  // Handle toggle checklist item
+  const handleToggleChecklistItem = async (itemId) => {
     if (selectedTodo) {
-      await toggleTodoComplete(selectedTodo.id);
-      showToast(t('todoUpdated'));
+      const updatedChecklist = selectedTodo.checklist.map((item) =>
+        item.id === itemId ? { ...item, completed: !item.completed } : item
+      );
+      await updateTodo(selectedTodo.id, { checklist: updatedChecklist });
+      setSelectedTodo({ ...selectedTodo, checklist: updatedChecklist });
     }
   };
 
@@ -328,6 +337,7 @@ export default function AllTodosScreen() {
               onView={() => handleViewTodo(todo)}
               onEdit={() => handleEditTodo(todo)}
               onDelete={() => handleDeletePrompt(todo)}
+              onToggleComplete={() => handleToggleComplete(todo.id)}
             />
           ))
         ) : (
@@ -406,11 +416,12 @@ export default function AllTodosScreen() {
           setIsDetailModalVisible(false);
           setSelectedTodo(null);
         }}
-        onToggleComplete={handleToggleComplete}
+        onToggleComplete={() => handleToggleComplete()}
         onEdit={() => {
           setIsDetailModalVisible(false);
           setIsEditModalVisible(true);
         }}
+        onToggleChecklistItem={handleToggleChecklistItem}
       />
     </SafeAreaView>
   );
