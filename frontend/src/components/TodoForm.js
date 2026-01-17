@@ -1,11 +1,6 @@
 /**
  * TodoForm Component - Reusable form for creating and editing todos
- * Props:
- * - visible: boolean
- * - onClose: function
- * - onSave: function(todoData)
- * - initialData: object (optional, for editing)
- * - isEditing: boolean
+ * Features: Title, Description, Color selection, Checklist items
  */
 
 import React, { useState, useEffect } from 'react';
@@ -21,13 +16,25 @@ import {
   Platform,
   ScrollView,
 } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { useApp } from '../context/AppContext';
 import { t } from '../i18n';
+
+// Available colors for todos
+const COLORS = [
+  { id: 'gray', value: '#9E9E9E' },
+  { id: 'orange', value: '#FF9800' },
+  { id: 'red', value: '#F44336' },
+  { id: 'green', value: '#4CAF50' },
+];
 
 const TodoForm = ({ visible, onClose, onSave, initialData, isEditing }) => {
   const { theme, isRTL } = useApp();
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
+  const [selectedColor, setSelectedColor] = useState('gray');
+  const [checklist, setChecklist] = useState([]);
+  const [newChecklistItem, setNewChecklistItem] = useState('');
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -35,10 +42,15 @@ const TodoForm = ({ visible, onClose, onSave, initialData, isEditing }) => {
       if (initialData) {
         setTitle(initialData.title || '');
         setDescription(initialData.description || '');
+        setSelectedColor(initialData.color || 'gray');
+        setChecklist(initialData.checklist || []);
       } else {
         setTitle('');
         setDescription('');
+        setSelectedColor('gray');
+        setChecklist([]);
       }
+      setNewChecklistItem('');
       setError('');
     }
   }, [visible, initialData]);
@@ -51,8 +63,46 @@ const TodoForm = ({ visible, onClose, onSave, initialData, isEditing }) => {
     onSave({
       title: title.trim(),
       description: description.trim(),
+      color: selectedColor,
+      checklist: checklist,
     });
     onClose();
+  };
+
+  // Add new checklist item
+  const addChecklistItem = () => {
+    if (newChecklistItem.trim()) {
+      setChecklist([
+        ...checklist,
+        { id: Date.now().toString(), text: newChecklistItem.trim(), completed: false },
+      ]);
+      setNewChecklistItem('');
+    }
+  };
+
+  // Toggle checklist item completion
+  const toggleChecklistItem = (itemId) => {
+    setChecklist(
+      checklist.map((item) =>
+        item.id === itemId ? { ...item, completed: !item.completed } : item
+      )
+    );
+  };
+
+  // Remove checklist item
+  const removeChecklistItem = (itemId) => {
+    setChecklist(checklist.filter((item) => item.id !== itemId));
+  };
+
+  // Get color name translation
+  const getColorName = (colorId) => {
+    const names = {
+      gray: t('colorGray'),
+      orange: t('colorOrange'),
+      red: t('colorRed'),
+      green: t('colorGreen'),
+    };
+    return names[colorId] || colorId;
   };
 
   return (
@@ -87,6 +137,7 @@ const TodoForm = ({ visible, onClose, onSave, initialData, isEditing }) => {
                 {isEditing ? t('editTodo') : t('createTodo')}
               </Text>
 
+              {/* Title Input */}
               <View style={styles.inputGroup}>
                 <Text
                   style={[
@@ -134,6 +185,48 @@ const TodoForm = ({ visible, onClose, onSave, initialData, isEditing }) => {
                 ) : null}
               </View>
 
+              {/* Color Selection */}
+              <View style={styles.inputGroup}>
+                <Text
+                  style={[
+                    styles.label,
+                    {
+                      color: theme.colors.text,
+                      textAlign: isRTL ? 'right' : 'left',
+                    },
+                  ]}
+                >
+                  {t('selectColor')}
+                </Text>
+                <View
+                  style={[
+                    styles.colorContainer,
+                    { flexDirection: isRTL ? 'row-reverse' : 'row' },
+                  ]}
+                >
+                  {COLORS.map((color) => (
+                    <TouchableOpacity
+                      key={color.id}
+                      style={[
+                        styles.colorOption,
+                        {
+                          backgroundColor: color.value,
+                          borderWidth: selectedColor === color.id ? 3 : 0,
+                          borderColor: theme.colors.text,
+                        },
+                      ]}
+                      onPress={() => setSelectedColor(color.id)}
+                      accessibilityLabel={getColorName(color.id)}
+                    >
+                      {selectedColor === color.id && (
+                        <Ionicons name="checkmark" size={20} color="#FFFFFF" />
+                      )}
+                    </TouchableOpacity>
+                  ))}
+                </View>
+              </View>
+
+              {/* Description Input */}
               <View style={styles.inputGroup}>
                 <Text
                   style={[
@@ -162,13 +255,121 @@ const TodoForm = ({ visible, onClose, onSave, initialData, isEditing }) => {
                   placeholder={t('descriptionPlaceholder')}
                   placeholderTextColor={theme.colors.textSecondary}
                   multiline
-                  numberOfLines={4}
+                  numberOfLines={3}
                   textAlignVertical="top"
                   maxLength={500}
                   accessibilityLabel={t('description')}
                 />
               </View>
 
+              {/* Checklist Section */}
+              <View style={styles.inputGroup}>
+                <Text
+                  style={[
+                    styles.label,
+                    {
+                      color: theme.colors.text,
+                      textAlign: isRTL ? 'right' : 'left',
+                    },
+                  ]}
+                >
+                  {t('checklist')}
+                </Text>
+
+                {/* Existing checklist items */}
+                {checklist.map((item) => (
+                  <View
+                    key={item.id}
+                    style={[
+                      styles.checklistItem,
+                      {
+                        backgroundColor: theme.colors.inputBackground,
+                        flexDirection: isRTL ? 'row-reverse' : 'row',
+                      },
+                    ]}
+                  >
+                    <TouchableOpacity
+                      onPress={() => toggleChecklistItem(item.id)}
+                      style={styles.checklistCheckbox}
+                    >
+                      <Ionicons
+                        name={item.completed ? 'checkbox' : 'square-outline'}
+                        size={22}
+                        color={
+                          item.completed
+                            ? theme.colors.success
+                            : theme.colors.textSecondary
+                        }
+                      />
+                    </TouchableOpacity>
+                    <Text
+                      style={[
+                        styles.checklistText,
+                        {
+                          color: theme.colors.text,
+                          textDecorationLine: item.completed
+                            ? 'line-through'
+                            : 'none',
+                          opacity: item.completed ? 0.6 : 1,
+                          flex: 1,
+                          textAlign: isRTL ? 'right' : 'left',
+                        },
+                      ]}
+                    >
+                      {item.text}
+                    </Text>
+                    <TouchableOpacity
+                      onPress={() => removeChecklistItem(item.id)}
+                      style={styles.checklistRemove}
+                    >
+                      <Ionicons
+                        name="close-circle"
+                        size={20}
+                        color={theme.colors.danger}
+                      />
+                    </TouchableOpacity>
+                  </View>
+                ))}
+
+                {/* Add new checklist item */}
+                <View
+                  style={[
+                    styles.addChecklistContainer,
+                    {
+                      backgroundColor: theme.colors.inputBackground,
+                      borderColor: theme.colors.border,
+                      flexDirection: isRTL ? 'row-reverse' : 'row',
+                    },
+                  ]}
+                >
+                  <TextInput
+                    style={[
+                      styles.checklistInput,
+                      {
+                        color: theme.colors.text,
+                        textAlign: isRTL ? 'right' : 'left',
+                      },
+                    ]}
+                    value={newChecklistItem}
+                    onChangeText={setNewChecklistItem}
+                    placeholder={t('checklistPlaceholder')}
+                    placeholderTextColor={theme.colors.textSecondary}
+                    onSubmitEditing={addChecklistItem}
+                    returnKeyType="done"
+                  />
+                  <TouchableOpacity
+                    style={[
+                      styles.addButton,
+                      { backgroundColor: theme.colors.primary },
+                    ]}
+                    onPress={addChecklistItem}
+                  >
+                    <Ionicons name="add" size={20} color="#FFFFFF" />
+                  </TouchableOpacity>
+                </View>
+              </View>
+
+              {/* Action Buttons */}
               <View
                 style={[
                   styles.buttonContainer,
@@ -226,7 +427,7 @@ const styles = StyleSheet.create({
   modalContainer: {
     width: '100%',
     maxWidth: 400,
-    maxHeight: '80%',
+    maxHeight: '90%',
     borderRadius: 12,
     padding: 20,
     elevation: 8,
@@ -255,11 +456,52 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   textArea: {
-    minHeight: 100,
+    minHeight: 80,
   },
   errorText: {
     fontSize: 12,
     marginTop: 4,
+  },
+  colorContainer: {
+    gap: 12,
+  },
+  colorOption: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  checklistItem: {
+    alignItems: 'center',
+    padding: 10,
+    borderRadius: 8,
+    marginBottom: 8,
+  },
+  checklistCheckbox: {
+    marginRight: 8,
+  },
+  checklistText: {
+    fontSize: 14,
+  },
+  checklistRemove: {
+    marginLeft: 8,
+  },
+  addChecklistContainer: {
+    alignItems: 'center',
+    borderWidth: 1,
+    borderRadius: 8,
+    overflow: 'hidden',
+  },
+  checklistInput: {
+    flex: 1,
+    padding: 12,
+    fontSize: 14,
+  },
+  addButton: {
+    padding: 12,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   buttonContainer: {
     justifyContent: 'flex-end',
