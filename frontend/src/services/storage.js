@@ -46,7 +46,7 @@ export const saveTodos = async (todos) => {
 
 /**
  * Add a new todo
- * @param {Object} todoData - { title, description }
+ * @param {Object} todoData - { title, description, color, checklist }
  * @returns {Promise<Object>} The created todo
  */
 export const addTodo = async (todoData) => {
@@ -56,6 +56,8 @@ export const addTodo = async (todoData) => {
       id: uuidv4(),
       title: todoData.title,
       description: todoData.description || '',
+      color: todoData.color || 'gray',
+      checklist: todoData.checklist || [],
       createdAt: new Date().toISOString(),
       completed: false,
     };
