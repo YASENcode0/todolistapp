@@ -107,6 +107,18 @@ export const deleteTodo = async (id) => {
 };
 
 /**
+ * Clear all todos only (keep theme and language settings)
+ */
+export const clearTodosOnly = async () => {
+  try {
+    await AsyncStorage.removeItem(STORAGE_KEYS.TODOS);
+  } catch (error) {
+    console.error('Error clearing todos:', error);
+    throw error;
+  }
+};
+
+/**
  * Clear all app data
  */
 export const clearAll = async () => {
