@@ -1,51 +1,79 @@
 diff --git a/frontend/src/i18n/translations.js b/frontend/src/i18n/translations.js
-index 23f099f..196033e 100644
+index 2c59805..957cd9a 100644
 --- a/frontend/src/i18n/translations.js
 +++ b/frontend/src/i18n/translations.js
-@@ -254,6 +254,18 @@ export const translations = {
-     todoUpdated: 'Tâche mise à jour',
-     todoDeleted: 'Tâche supprimée',
-     allDataReset: 'Toutes les données réinitialisées',
+@@ -430,6 +430,18 @@ export const translations = {
+     todoUpdated: 'Aufgabe aktualisiert',
+     todoDeleted: 'Aufgabe gelöscht',
+     allDataReset: 'Alle Daten zurückgesetzt',
 +    
 +    // Colors
-+    selectColor: 'Choisir la couleur',
-+    colorGray: 'Gris',
++    selectColor: 'Farbe wählen',
++    colorGray: 'Grau',
 +    colorOrange: 'Orange',
-+    colorRed: 'Rouge',
-+    colorGreen: 'Vert',
++    colorRed: 'Rot',
++    colorGreen: 'Grün',
 +    
 +    // Checklist
-+    addChecklistItem: 'Ajouter un élément',
-+    checklistPlaceholder: 'Entrer l\'élément...',
-+    checklist: 'Liste de contrôle',
++    addChecklistItem: 'Element hinzufügen',
++    checklistPlaceholder: 'Element eingeben...',
++    checklist: 'Checkliste',
    },
-   
-   es: {
+ };
+ 
 diff --git a/model.patch b/model.patch
-index bda430b..e69de29 100644
+index 430d436..e69de29 100644
 --- a/model.patch
 +++ b/model.patch
-@@ -1,23 +0,0 @@
+@@ -1,51 +0,0 @@
 -diff --git a/frontend/src/i18n/translations.js b/frontend/src/i18n/translations.js
--index 22a1c2a..23f099f 100644
+-index 23f099f..196033e 100644
 ---- a/frontend/src/i18n/translations.js
 -+++ b/frontend/src/i18n/translations.js
--@@ -166,6 +166,18 @@ export const translations = {
--     todoUpdated: 'تم تحديث المهمة',
--     todoDeleted: 'تم حذف المهمة',
--     allDataReset: 'تم إعادة تعيين جميع البيانات',
+-@@ -254,6 +254,18 @@ export const translations = {
+-     todoUpdated: 'Tâche mise à jour',
+-     todoDeleted: 'Tâche supprimée',
+-     allDataReset: 'Toutes les données réinitialisées',
 -+    
 -+    // Colors
--+    selectColor: 'اختر اللون',
--+    colorGray: 'رمادي',
--+    colorOrange: 'برتقالي',
--+    colorRed: 'أحمر',
--+    colorGreen: 'أخضر',
+-+    selectColor: 'Choisir la couleur',
+-+    colorGray: 'Gris',
+-+    colorOrange: 'Orange',
+-+    colorRed: 'Rouge',
+-+    colorGreen: 'Vert',
 -+    
 -+    // Checklist
--+    addChecklistItem: 'إضافة عنصر للقائمة',
--+    checklistPlaceholder: 'أدخل العنصر...',
--+    checklist: 'قائمة المهام',
+-+    addChecklistItem: 'Ajouter un élément',
+-+    checklistPlaceholder: 'Entrer l\'élément...',
+-+    checklist: 'Liste de contrôle',
 -   },
 -   
--   fr: {
+-   es: {
+-diff --git a/model.patch b/model.patch
+-index bda430b..e69de29 100644
+---- a/model.patch
+-+++ b/model.patch
+-@@ -1,23 +0,0 @@
+--diff --git a/frontend/src/i18n/translations.js b/frontend/src/i18n/translations.js
+--index 22a1c2a..23f099f 100644
+----- a/frontend/src/i18n/translations.js
+--+++ b/frontend/src/i18n/translations.js
+--@@ -166,6 +166,18 @@ export const translations = {
+--     todoUpdated: 'تم تحديث المهمة',
+--     todoDeleted: 'تم حذف المهمة',
+--     allDataReset: 'تم إعادة تعيين جميع البيانات',
+--+    
+--+    // Colors
+--+    selectColor: 'اختر اللون',
+--+    colorGray: 'رمادي',
+--+    colorOrange: 'برتقالي',
+--+    colorRed: 'أحمر',
+--+    colorGreen: 'أخضر',
+--+    
+--+    // Checklist
+--+    addChecklistItem: 'إضافة عنصر للقائمة',
+--+    checklistPlaceholder: 'أدخل العنصر...',
+--+    checklist: 'قائمة المهام',
+--   },
+--   
+--   fr: {
