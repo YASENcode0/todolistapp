@@ -134,11 +134,9 @@ export const AppProvider = ({ children }) => {
   }, [todos]);
 
   const resetAllData = useCallback(async () => {
-    await clearAll();
+    await clearTodosOnly();
     setTodos([]);
-    setThemeMode('light');
-    setLocale('en');
-    setI18nLocale('en');
+    // Keep theme and locale settings
   }, []);
 
   const refreshTodos = useCallback(async () => {
