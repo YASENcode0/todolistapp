@@ -11,7 +11,7 @@ import {
   addTodo as addTodoStorage,
   updateTodo as updateTodoStorage,
   deleteTodo as deleteTodoStorage,
-  clearAll,
+  clearTodosOnly,
   getTheme as getThemeStorage,
   setTheme as setThemeStorage,
   getLocale as getLocaleStorage,
