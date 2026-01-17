@@ -1,0 +1,23 @@
+diff --git a/frontend/src/i18n/translations.js b/frontend/src/i18n/translations.js
+index 22a1c2a..23f099f 100644
+--- a/frontend/src/i18n/translations.js
++++ b/frontend/src/i18n/translations.js
+@@ -166,6 +166,18 @@ export const translations = {
+     todoUpdated: 'تم تحديث المهمة',
+     todoDeleted: 'تم حذف المهمة',
+     allDataReset: 'تم إعادة تعيين جميع البيانات',
++    
++    // Colors
++    selectColor: 'اختر اللون',
++    colorGray: 'رمادي',
++    colorOrange: 'برتقالي',
++    colorRed: 'أحمر',
++    colorGreen: 'أخضر',
++    
++    // Checklist
++    addChecklistItem: 'إضافة عنصر للقائمة',
++    checklistPlaceholder: 'أدخل العنصر...',
++    checklist: 'قائمة المهام',
+   },
+   
+   fr: {
