@@ -430,6 +430,18 @@ export const translations = {
     todoUpdated: 'Aufgabe aktualisiert',
     todoDeleted: 'Aufgabe gelöscht',
     allDataReset: 'Alle Daten zurückgesetzt',
+    
+    // Colors
+    selectColor: 'Farbe wählen',
+    colorGray: 'Grau',
+    colorOrange: 'Orange',
+    colorRed: 'Rot',
+    colorGreen: 'Grün',
+    
+    // Checklist
+    addChecklistItem: 'Element hinzufügen',
+    checklistPlaceholder: 'Element eingeben...',
+    checklist: 'Checkliste',
   },
 };
 
