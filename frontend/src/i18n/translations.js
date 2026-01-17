@@ -166,6 +166,18 @@ export const translations = {
     todoUpdated: 'تم تحديث المهمة',
     todoDeleted: 'تم حذف المهمة',
     allDataReset: 'تم إعادة تعيين جميع البيانات',
+    
+    // Colors
+    selectColor: 'اختر اللون',
+    colorGray: 'رمادي',
+    colorOrange: 'برتقالي',
+    colorRed: 'أحمر',
+    colorGreen: 'أخضر',
+    
+    // Checklist
+    addChecklistItem: 'إضافة عنصر للقائمة',
+    checklistPlaceholder: 'أدخل العنصر...',
+    checklist: 'قائمة المهام',
   },
   
   fr: {
